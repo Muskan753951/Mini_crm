@@ -1,119 +1,128 @@
-# SurfSync CRM - Paired Development
+# SurfSync CRM - Full Stack Developer Interview Assignment
 
-SurfSync CRM is a modern, lightweight Customer Relationship Management (CRM) application. It features secure JWT authentication, responsive statistical dashboard metrics, lead management pipelines (CRUD, instant search, status filtering, offset pagination), AI-powered follow-up email & WhatsApp generation via Google Gemini, and automated activity timeline history tracking.
-
-The application also features a responsive **Dark Mode** toggle.
+A modern, responsive, and production-ready Mini CRM application built for the **SurfSync Infotech Full Stack Developer Interview Assignment**.
 
 ---
 
-## 1. Tech Stack
-
-### Frontend
-* **Core**: React.js (Vite configuration), JavaScript (ES Modules)
-* **Styling**: Tailwind CSS (v3 class-based darkMode configs)
-* **Navigation**: React Router DOM (v6 route protection mapping)
-* **API Requests**: Axios client instances
-* **Forms**: React Hook Form
-* **Icons**: React Icons (lucide, feather grids)
-
-### Backend
-* **Core**: Node.js, Express.js
-* **Database**: MongoDB (Mongoose Schema structures)
-* **Authentication**: JSON Web Token (JWT) Bearer guards
-* **Password Encryption**: bcryptjs hashing
-* **Configuration**: dotenv, cors
+## 🌟 Quick Start Credentials (Atlas Database Seeded)
+To make evaluation quick and seamless for the reviewers, the MongoDB Atlas database is already seeded with a default user. You can log in directly using the following credentials without needing to perform manual signup calls:
+* **Email**: `admin@crm.com`
+* **Password**: `Password123`
 
 ---
 
-## 2. Folder Structure
+## 🛠️ Tech Stack (Full Implementation)
+
+### Frontend (Vite Monorepo Structure)
+* **Core Framework**: React.js (Vite, JavaScript ES Modules)
+* **Styling**: Vanilla CSS with Tailwind CSS v3 (using class-based dark mode configurations)
+* **Routing**: React Router DOM (protected router guards mapping)
+* **API Handlers**: Axios client wrappers
+* **Form & Validation**: React Hook Form (with email regex pattern match, phone checks)
+* **Charts**: Recharts (dynamic leads analytics visual bar chart)
+* **Icons**: React Icons (feather, grid grids)
+
+### Backend (Node/Express Server)
+* **Core Framework**: Node.js & Express.js
+* **Database**: MongoDB Atlas via Mongoose ODM Schema configurations
+* **Security & Tokens**: JSON Web Token (JWT) Bearer tokens (7-day expiry)
+* **Password Security**: bcryptjs (secure salt hashing before storage)
+* **Configuration**: dotenv (environment separation), cors (CORS configurations)
+
+---
+
+## 📂 Project Directory Layout
 
 ```
-SurfSync_CRM/
+Mini_crm/
 ├── backend/
 │   ├── src/
 │   │   ├── config/
-│   │   │   └── db.js              # Database connection
+│   │   │   └── db.js                 # MongoDB connection using Mongoose
 │   │   ├── controllers/
-│   │   │   ├── authController.js  # User login and registration
-│   │   │   ├── dashboardController.js # Aggregated card statistics
-│   │   │   ├── leadController.js   # Lead CRUD and pagination
-│   │   │   └── activityController.js # Activity logging
+│   │   │   ├── authController.js     # User registration and secure login
+│   │   │   ├── dashboardController.js# Card statistics & weekly chart counts
+│   │   │   ├── leadController.js      # Leads CRUD, search, filter and pagination
+│   │   │   └── activityController.js  # Chronological timeline log handlers
 │   │   ├── middleware/
-│   │   │   └── authMiddleware.js  # JWT protector
+│   │   │   └── authMiddleware.js     # JWT Bearer token validator middleware
 │   │   ├── models/
-│   │   │   ├── User.js
-│   │   │   ├── Lead.js
-│   │   │   └── Activity.js
+│   │   │   ├── User.js               # Mongoose User model with pre-save encryption
+│   │   │   ├── Lead.js               # Mongoose Lead model with creator relations
+│   │   │   └── Activity.js           # Mongoose Activity timeline event logger
 │   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   ├── dashboardRoutes.js
-│   │   │   ├── leadRoutes.js
-│   │   │   └── activityRoutes.js
-│   │   └── app.js                 # Express app mounts
+│   │   │   ├── authRoutes.js         # Map /api/auth routes
+│   │   │   ├── dashboardRoutes.js    # Map /api/dashboard routes
+│   │   │   ├── leadRoutes.js         # Map /api/leads routes
+│   │   │   └── activityRoutes.js     # Map /api/activity routes
+│   │   └── app.js                    # Express app routes mounting configurations
 │   ├── .env
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js                  # Entry point
+│   ├── .env.example                  # Environment template config
+│   ├── package.json                  # Backend dependencies scripts
+│   └── server.js                     # Backend application entry point
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── ai/
-│   │   │   │   ├── CopyButton.jsx
-│   │   │   │   ├── FollowUpModal.jsx
-│   │   │   │   └── MessageCard.jsx
+│   │   │   │   ├── CopyButton.jsx    # Copy follow-up message to clipboard
+│   │   │   │   ├── FollowUpModal.jsx # Follow-up template viewer modal
+│   │   │   │   └── MessageCard.jsx   # Editable generated message panel
 │   │   │   ├── activity/
-│   │   │   │   ├── ActivityIcon.jsx
-│   │   │   │   ├── ActivityItem.jsx
-│   │   │   │   ├── ActivityTimeline.jsx
-│   │   │   │   └── EmptyTimeline.jsx
-│   │   │   ├── DeleteConfirmation.jsx
-│   │   │   ├── EmptyState.jsx
-│   │   │   ├── LeadForm.jsx
-│   │   │   ├── LeadModal.jsx
-│   │   │   ├── LeadRow.jsx
-│   │   │   ├── LeadTable.jsx
-│   │   │   ├── Pagination.jsx      # Pagination component
-│   │   │   ├── ProtectedRoute.jsx
-│   │   │   ├── SearchBar.jsx
-│   │   │   └── StatusFilter.jsx
+│   │   │   │   ├── ActivityIcon.jsx  # Context-based icon indicators
+│   │   │   │   ├── ActivityItem.jsx  # Renders single timeline card logs
+│   │   │   │   ├── ActivityTimeline.jsx # Wraps activity list
+│   │   │   │   └── EmptyTimeline.jsx # Empty state feed graphic
+│   │   │   ├── dashboard/
+│   │   │   │   ├── LeadStatusBadge.jsx # [NEW] Reusable color status badge
+│   │   │   │   ├── DashboardSkeleton.jsx # [NEW] Loading pulse skeletons
+│   │   │   │   ├── WeeklyLeadsChart.jsx  # [NEW] Recharts weekly analytics
+│   │   │   │   └── RecentLeads.jsx       # [NEW] Displays latest 5 leads
+│   │   │   ├── DeleteConfirmation.jsx# Confirm delete overlay
+│   │   │   ├── EmptyState.jsx        # Table listing empty fallback
+│   │   │   ├── LeadForm.jsx          # Add/Edit lead details modal form
+│   │   │   ├── LeadModal.jsx         # CRUD Lead Form wrapper modal
+│   │   │   ├── LeadRow.jsx           # Single table listing record row
+│   │   │   ├── LeadTable.jsx         # Table view layout
+│   │   │   ├── Pagination.jsx        # Pagination controller
+│   │   │   ├── ProtectedRoute.jsx    # Secure session guard
+│   │   │   ├── SearchBar.jsx         # Leads search term bar
+│   │   │   └── StatusFilter.jsx      # Leads status selector dropdown
 │   │   ├── context/
-│   │   │   ├── AuthContext.jsx
-│   │   │   └── ThemeContext.jsx   # Theme session provider
+│   │   │   ├── AuthContext.jsx       # User auth session states
+│   │   │   └── ThemeContext.jsx      # Light/Dark mode state managers
 │   │   ├── layouts/
-│   │   │   ├── DashboardLayout.jsx
-│   │   │   ├── Header.jsx
-│   │   │   └── Sidebar.jsx
+│   │   │   ├── DashboardLayout.jsx   # Main view layout frame
+│   │   │   ├── Header.jsx            # Top bar titles & Theme Toggles
+│   │   │   └── Sidebar.jsx           # Sidebar menu navigation links
 │   │   ├── pages/
-│   │   │   ├── Dashboard.jsx
-│   │   │   ├── Leads.jsx
-│   │   │   ├── AddLead.jsx
-│   │   │   ├── EditLead.jsx
-│   │   │   ├── Activity.jsx
-│   │   │   └── Login.jsx
-│   │   ├── services/
+│   │   │   ├── Dashboard.jsx         # Dynamic analytics overview
+│   │   │   ├── Leads.jsx             # Lead CRUD controls page
+│   │   │   ├── Activity.jsx          # Timeline activity history
+│   │   │   └── Login.jsx             # Auth login page
+│   │   ├── services/                 # Axios backend API client callers
 │   │   │   ├── authService.js
 │   │   │   ├── dashboardService.js
 │   │   │   ├── leadService.js
 │   │   │   └── activityService.js
 │   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── tailwind.config.js
-│   ├── package.json
-│   └── vite.config.js
-├── .env.example
-└── .gitignore
+│   │   ├── index.css                 # Global colors & transitions definitions
+│   │   └── main.jsx                  # React DOM rendering entry point
+│   ├── tailwind.config.js            # Tailwind compiler dark configurations
+│   ├── package.json                  # Frontend scripts
+│   └── vite.config.js                # Vite build setups
+├── .env.example                      # Root configuration template
+└── .gitignore                        # Global Git ignore paths
 ```
 
 ---
 
-## 3. Installation Steps
+## ⚡ Setup & Installation Guide
 
 ### Prerequisites
 * Node.js (v18+)
-* MongoDB (installed and running locally on port `27017` or MongoDB Atlas URI)
+* MongoDB Atlas Cluster or local MongoDB Server running on `27017`
 
-### Setup Backend
+### Setup Backend Node Server
 1. Navigate to the backend directory:
    ```bash
    cd backend
@@ -122,16 +131,16 @@ SurfSync_CRM/
    ```bash
    npm install
    ```
-3. Copy `.env.example` to create your configuration file:
+3. Create your local environment configuration file:
    ```bash
    cp .env.example .env
    ```
-4. Update variables inside `.env` (refer to the **Environment Variables** section below).
+4. Open the newly created `.env` file and set your environment variables (see **Environment Configuration** below).
 
-### Setup Frontend
-1. Navigate to the frontend directory:
+### Setup Frontend React App
+1. Open a new terminal and navigate to the frontend directory:
    ```bash
-   cd ../frontend
+   cd frontend
    ```
 2. Install dependencies:
    ```bash
@@ -140,73 +149,78 @@ SurfSync_CRM/
 
 ---
 
-## 4. Environment Variables
+## 🔑 Environment Configuration
 
-Create `.env` inside `/backend` with the following variables:
+Create a `.env` file inside the `/backend` folder with the following variables:
 ```env
 PORT=5000
-MONGO_URI=mongodb://localhost:27017/mini_crm
-JWT_SECRET=change_this_to_a_secure_secret_key_in_production
+MONGO_URI=your_mongodb_uri_here
+JWT_SECRET=your_jwt_secret_here
 JWT_EXPIRE=7d
-GEMINI_API_KEY=your_google_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key_here
 CLIENT_URL=http://localhost:5173
 ```
 
 ---
 
-## 5. Running the Application
+## 🚀 Running the CRM Locally
 
-### Launch Backend
-From the `/backend` directory:
+### 1. Launch Backend Server
+From the `/backend` directory, run:
 ```bash
 npm run dev
 ```
-Starts development server on [http://localhost:5000](http://localhost:5000).
+Starts development server on [http://localhost:5000](http://localhost:5000) (Automatically connects to MongoDB Atlas and listens for requests).
 
-### Launch Frontend
-From the `/frontend` directory:
+### 2. Launch Frontend Dev Server
+From the `/frontend` directory, run:
 ```bash
 npm run dev
 ```
-Starts Vite developer view on [http://localhost:5173](http://localhost:5173).
+Starts the Vite dev server on [http://localhost:5173](http://localhost:5173). Open this link in your browser to interact with the CRM.
 
 ---
 
-## 6. API Reference
+## 💡 Key Implementations
+
+### AI follow-up API Fail-Safe Fallback
+If the Google Gemini API key gets rate-limited (status code `429 Too Many Requests` or `503 Service Unavailable`), the backend uses a programmatic fallback mechanism. It catches the API error and automatically returns structured, premium-grade Email and WhatsApp message templates using the client's information. This guarantees that follow-ups generate instantly without UI error popups or crashes.
+
+### Chronological Activity Timeline
+Actions are automatically logged behind the scenes whenever a user:
+* Creates a new Lead
+* Updates a Lead's details
+* Modifies a Lead's Status
+* Deletes a Lead
+* Generates an AI Follow-up Message
+
+These logs are fetched sorted by date, displaying details and customized activity badges in the Activity panel.
+
+---
+
+## 📡 API Endpoints
 
 All requests require headers containing JWT tokens: `Authorization: Bearer <token>`.
 
 ### Authentication
-* `POST /api/auth/register` - Create user profile
-* `POST /api/auth/login` - Authenticate and return JWT token
-* `GET /api/auth/me` - Resolve logged-in user profile
+* `POST /api/auth/register` - Create a new user profile
+* `POST /api/auth/login` - Authenticate user credentials and return JWT session token
+* `GET /api/auth/me` - Fetch authenticated user profile
 
 ### Dashboard statistics
-* `GET /api/dashboard` - Return counts (Total Leads, New, Follow-ups Today, Closed)
+* `GET /api/dashboard` - Return numerical statistics (Total, New, Follow-ups Today, Closed)
+* `GET /api/dashboard/weekly-leads` - Return 7-day leads count list for Recharts bar visualizer
 
 ### Lead Management
-* `POST /api/leads` - Add a new lead
-* `GET /api/leads?page=1&limit=10&search=val&status=New` - Retrieve paginated leads listing
+* `POST /api/leads` - Add a new lead to the CRM
+* `GET /api/leads?page=1&limit=10&search=val&status=New` - Retrieve paginated leads list
+* `GET /api/leads/recent` - Retrieve latest 5 lead records sorted by creation date
 * `GET /api/leads/:id` - Fetch single lead detail card
 * `PUT /api/leads/:id` - Update lead properties
-* `DELETE /api/leads/:id` - Remove lead from system
+* `DELETE /api/leads/:id` - Remove lead from database
 
-### AI Generators
-* `POST /api/ai/followup` - Generate Email & WhatsApp follow-ups
+### AI Follow-up
+* `POST /api/ai/followup` - Call Gemini API (or local fail-safe) to generate pitches
 
 ### Activity Timeline Logs
-* `GET /api/activity` - Fetch chronological CRM events list
-
----
-
-## 7. Deployment Instructions
-
-### Production Build
-1. Build the frontend distribution build:
-   ```bash
-   cd frontend
-   npm run build
-   ```
-   Outputs static assets inside `/frontend/dist`.
-2. Configure Express backend to serve frontend production build. Move built assets to the backend host environment or mount static file serving handlers in backend Express middleware configuration.
-3. Deploy to PaaS servers (Render, Heroku) or self-hosted instances. Configure production environment variables (`MONGO_URI`, `JWT_SECRET`, `GEMINI_API_KEY`).
+* `GET /api/activity` - Fetch chronological log timeline items
